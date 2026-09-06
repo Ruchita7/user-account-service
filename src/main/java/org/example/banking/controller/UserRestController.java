@@ -94,12 +94,7 @@ public class UserRestController {
     @ApiResponse(responseCode = "204", description = "User successfully updated")
     @ApiResponse(responseCode = "404", description = "Bad request")
     public ResponseEntity<UserDTO> updateUser(@PathVariable UUID id, @RequestBody UserDTO userDTO) {
-        UserDTO userResponse = null;
-        try {
-            userResponse = userService.updateUser(id, userDTO);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        UserDTO userResponse = userService.updateUser(id, userDTO);
         return new ResponseEntity<>(userResponse, HttpStatus.OK);
     }
 
@@ -117,11 +112,7 @@ public class UserRestController {
     @ApiResponse(responseCode = "204", description = "User successfully deleted")
     @ApiResponse(responseCode = "404", description = "Bad request")
     public ResponseEntity<UserDTO> deleteUser(@PathVariable UUID id) {
-        try {
-            userService.deleteUser(id);
-            return ResponseEntity.noContent().build();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
     }
 }
