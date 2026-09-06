@@ -76,7 +76,19 @@ public interface AccountService {
      */
     BigDecimal findBalanceByAccountNumber(String accountNumber);
 
-    AccountDTO debitAccount(String accountNumber, BigDecimal amount);
+    /**
+     * Debits {@code amount} from the account.
+     *
+     * @param idempotencyKey optional; if a request with this key was already applied,
+     *                       the call is a no-op and returns the current account state.
+     */
+    AccountDTO debitAccount(String accountNumber, BigDecimal amount, String idempotencyKey);
 
-    AccountDTO credit(String accountNumber, BigDecimal amount);
+    /**
+     * Credits {@code amount} to the account.
+     *
+     * @param idempotencyKey optional; if a request with this key was already applied,
+     *                       the call is a no-op and returns the current account state.
+     */
+    AccountDTO credit(String accountNumber, BigDecimal amount, String idempotencyKey);
 }

@@ -138,8 +138,10 @@ public class AccountRestController {
     @ApiResponse(responseCode = "200", description = "Account successfully debited")
     @ApiResponse(responseCode = "404", description = "Account not debited")
     public ResponseEntity<AccountDTO> debitAccount(@PathVariable String accountNumber,
-                                                   @RequestBody AmountRequest request) {
-        AccountDTO result = accountService.debitAccount(accountNumber, request.getAmount());
+                                                   @RequestBody AmountRequest request,
+                                                   @RequestHeader(value = "Idempotency-Key", required = false)
+                                                   String idempotencyKey) {
+        AccountDTO result = accountService.debitAccount(accountNumber, request.getAmount(), idempotencyKey);
         return ResponseEntity.ok(result);
     }
 
@@ -151,8 +153,10 @@ public class AccountRestController {
     @ApiResponse(responseCode = "200", description = "Account successfully credited")
     @ApiResponse(responseCode = "404", description = "Account not credited")
     public ResponseEntity<AccountDTO> creditAccount(@PathVariable String accountNumber,
-                                                   @RequestBody AmountRequest request) {
-        AccountDTO result = accountService.credit(accountNumber, request.getAmount());
+                                                   @RequestBody AmountRequest request,
+                                                   @RequestHeader(value = "Idempotency-Key", required = false)
+                                                   String idempotencyKey) {
+        AccountDTO result = accountService.credit(accountNumber, request.getAmount(), idempotencyKey);
         return ResponseEntity.ok(result);
     }
 
