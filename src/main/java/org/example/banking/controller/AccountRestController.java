@@ -96,12 +96,7 @@ public class AccountRestController {
     @ApiResponse(responseCode = "200", description = "Account successfully found")
     @ApiResponse(responseCode = "404", description = "Account not found")
     public ResponseEntity<AccountDTO> findByAccountNumber(@RequestParam(value = "accountNumber") String accountNumber) {
-        AccountDTO accountDTO = null;
-        try {
-            accountDTO = accountService.findByAccountNumber(accountNumber);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        AccountDTO accountDTO = accountService.findByAccountNumber(accountNumber);
         return new ResponseEntity<>(accountDTO, HttpStatus.OK);
     }
 
@@ -113,12 +108,7 @@ public class AccountRestController {
     @ApiResponse(responseCode = "200", description = "Account successfully found")
     @ApiResponse(responseCode = "404", description = "Account not found")
     public ResponseEntity<BigDecimal> findBalanceByAccountNumber(@RequestParam(value = "accountNumber") String accountNumber) {
-        BigDecimal balance = null;
-        try {
-            balance = accountService.findBalanceByAccountNumber(accountNumber);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        BigDecimal balance =  accountService.findBalanceByAccountNumber(accountNumber);
         return new ResponseEntity<>(balance, HttpStatus.OK);
     }
 
@@ -181,12 +171,7 @@ public class AccountRestController {
     @ApiResponse(responseCode = "200", description = "Account successfully updated")
     @ApiResponse(responseCode = "404", description = "Account not updated")
     public ResponseEntity<AccountDTO> updateAccount(@PathVariable UUID id, @RequestBody AccountDTO accountDTO) {
-        AccountDTO accountResponse = null;
-        try {
-            accountResponse = accountService.updateAccount(id, accountDTO);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        AccountDTO accountResponse = accountService.updateAccount(id, accountDTO);
         return new ResponseEntity<>(accountResponse, HttpStatus.OK);
     }
 
@@ -204,11 +189,7 @@ public class AccountRestController {
     @ApiResponse(responseCode = "200", description = "Account successfully deleted")
     @ApiResponse(responseCode = "404", description = "Account not deleted")
     public ResponseEntity<AccountDTO> deleteAccount(@PathVariable UUID id) {
-        try {
-            accountService.deleteAccount(id);
-            return ResponseEntity.noContent().build();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        accountService.deleteAccount(id);
+        return ResponseEntity.noContent().build();
     }
 }

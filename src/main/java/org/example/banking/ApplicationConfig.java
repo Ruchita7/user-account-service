@@ -2,7 +2,9 @@ package org.example.banking;
 
 import org.example.banking.dto.AccountDTO;
 import org.example.banking.entity.Account;
+import org.modelmapper.Conditions;
 import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeMap;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -19,11 +21,24 @@ public class ApplicationConfig {
     @Bean
     public ModelMapper modelMapper() {
         ModelMapper mapper =  new ModelMapper();
-        mapper.createTypeMap(AccountDTO.class, Account.class)
-                .addMappings(m -> m.skip(Account::setUser));  // ← skip user, set it manually
 
+        // AccountDTO → Account
+        // Start from an EMPTY type map so we can register the skip for `user`
+        // BEFORE implicit mappings run. Otherwise ModelMapper implicitly maps
+        // AccountDTO.userId → Account.user.userId, and a later skip(setUser)
+        // fails with "Not able to skip user, because there are already nested
+        // properties mapped: [user.userId.]".
+        TypeMap<AccountDTO, Account> accountDTOToAccount =
+                mapper.emptyTypeMap(AccountDTO.class, Account.class);
+        accountDTOToAccount.setPropertyCondition(Conditions.isNotNull());
+        accountDTOToAccount.addMappings(m -> m.skip(Account::setUser));
+        accountDTOToAccount.implicitMappings();
+
+        // Account → AccountDTO
         mapper.createTypeMap(Account.class, AccountDTO.class)
-                .addMappings(m -> m.map(src -> src.getUser().getUserId(), AccountDTO::setUserId));
+                .addMappings(m -> m.map(
+                        src -> src.getUser().getUserId(),
+                        AccountDTO::setUserId));
         return mapper;
     }
 }

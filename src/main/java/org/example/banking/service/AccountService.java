@@ -49,35 +49,32 @@ public interface AccountService {
      * @param accoundId  the UUID of the account to update.
      * @param accountDTO the AccountDTO containing the updated details of the account.
      * @return the AccountDTO representing the updated account.
-     * @throws Exception if the account with the specified UUID does not exist or if there is an error during the update process.
      */
-    AccountDTO updateAccount(UUID accoundId, AccountDTO accountDTO) throws Exception;
+    AccountDTO updateAccount(UUID accoundId, AccountDTO accountDTO);
 
     /*  *
      * Deletes an account identified by the provided accountId.
      *
      * @param accountId the UUID of the account to delete.
-     * @throws Exception if the account with the specified UUID does not exist or if there is an error during the deletion process.
+     *
      */
-    void deleteAccount(UUID accountId) throws Exception;
+    void deleteAccount(UUID accountId);
 
     /* *
      * Retrieves an account by its account number.
      *
      * @param accountNumber the account number of the account to retrieve.
      * @return the AccountDTO representing the account with the specified account number.
-     * @throws Exception if the account with the specified account number does not exist or if there is an error during the retrieval process.
      */
-    AccountDTO findByAccountNumber(String accountNumber) throws Exception;
+    AccountDTO findByAccountNumber(String accountNumber);
 
     /* *
      * Retrieves the balance of an account by its account number.
      *
      * @param accountNumber the account number of the account whose balance is to be retrieved.
      * @return the BigDecimal representing the balance of the account with the specified account number.
-     * @throws Exception if the account with the specified account number does not exist or if there is an error during the retrieval process.
      */
-    BigDecimal findBalanceByAccountNumber(String accountNumber) throws Exception;
+    BigDecimal findBalanceByAccountNumber(String accountNumber);
 
     AccountDTO debitAccount(String accountNumber, BigDecimal amount);
 

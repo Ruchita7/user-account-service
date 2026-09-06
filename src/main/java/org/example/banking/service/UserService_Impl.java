@@ -1,6 +1,7 @@
 package org.example.banking.service;
 
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
 import org.example.banking.dto.UserDTO;
 import org.example.banking.entity.User;
@@ -42,9 +43,8 @@ public class UserService_Impl implements UserService {
     }
 
     @Override
-    public UserDTO updateUser(UUID userId, UserDTO userDTO) throws Exception {
-        //TODO : Exception handling
-        User user = userRepository.findById(userId).orElseThrow(() -> new Exception("User not found"));;
+    public UserDTO updateUser(UUID userId, UserDTO userDTO) {
+        User user = userRepository.findById(userId).orElseThrow(() -> new EntityNotFoundException("User not found:" + userId));
         user.setUserName(userDTO.getUserName());
         user.setEmailAddress(userDTO.getEmailAddress());
         User savedUser = userRepository.save(user);
@@ -52,9 +52,8 @@ public class UserService_Impl implements UserService {
     }
 
     @Override
-    public void deleteUser(UUID userId) throws Exception {
-        //TODO : Exception handling
-        User user = userRepository.findById(userId).orElseThrow(() -> new Exception("User not found"));
+    public void deleteUser(UUID userId) {
+        User user = userRepository.findById(userId).orElseThrow(() -> new EntityNotFoundException("User not found:" + userId));
         userRepository.delete(user);
     }
 

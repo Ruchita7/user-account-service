@@ -40,15 +40,13 @@ public interface UserService {
      * @param userId  the UUID of the user to update.
      * @param userDTO the UserDTO containing the updated details of the user.
      * @return the UserDTO representing the updated user.
-     * @throws Exception if the user with the specified UUID does not exist or if there is an error during the update process.
      */
-    UserDTO updateUser(UUID userId, UserDTO userDTO) throws Exception;
+    UserDTO updateUser(UUID userId, UserDTO userDTO);
 
     /*  *
      * Deletes a user identified by the provided userId.
      *
      * @param userId the UUID of the user to delete.
-     * @throws Exception if the user with the specified UUID does not exist or if there is an error during the deletion process.
      */
-    void deleteUser(UUID userId) throws Exception;
+    void deleteUser(UUID userId);
 }
