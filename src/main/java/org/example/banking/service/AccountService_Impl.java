@@ -48,8 +48,7 @@ public class AccountService_Impl implements AccountService{
         Account account = modelMapper.map(accountDTO, Account.class);
         account.setUser(user);
         Account savedAccount = accountRepository.save(account);
-        AccountDTO result = modelMapper.map(savedAccount, AccountDTO.class);
-        return result;
+        return modelMapper.map(savedAccount, AccountDTO.class);
     }
 
     @Override
@@ -84,9 +83,7 @@ public class AccountService_Impl implements AccountService{
 
     @Override
     public BigDecimal findBalanceByAccountNumber(String accountNumber) {
-         AccountDTO accountDTO =  accountRepository.findByAccountNumber(accountNumber).map(account ->
-                modelMapper.map(account, AccountDTO.class)).orElseThrow(()-> new EntityNotFoundException("Account Number not found"+ accountNumber));
-        return accountDTO.getBalance();
+        return findByAccountNumber(accountNumber).getBalance();
     }
 
     @Override
